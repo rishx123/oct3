@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Boyfriend's Day, Sai! 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: white;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: 50px auto;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .envelope-container:hover {
+            transform: scale(1.1);
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            background: #f4e4c1;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #e8d4a8;
+            transform-origin: top;
+            transition: transform 0.6s;
+            z-index: 3;
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(180deg);
+        }
+
+        .click-me {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #ff6b9d;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 4;
+            box-shadow: 0 5px 15px rgba(255,107,157,0.4);
+        }
+
+        .envelope-container:hover .click-me {
+            opacity: 1;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        .letter-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .letter-overlay.active {
+            display: flex;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .letter {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: popIn 0.5s;
+            position: relative;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .letter h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .letter p {
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            animation: float 4s infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .game-btn {
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255,107,157,0.4);
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,107,157,0.6);
+        }
+
+        .game-container {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .game-container.active {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-box {
+            margin: 30px 0;
+        }
+
+        .question-box h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102,126,234,0.4);
+        }
+
+        .option-btn.wrong {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .option-btn.shrink {
+            animation: shrinkButton 0.5s forwards;
+        }
+
+        @keyframes shrinkButton {
+            to {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            position: fixed;
+            animation: confettiFall 3s linear;
+            z-index: 999;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .close-letter {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s;
+        }
+
+        .close-letter:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .game-result {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%);
+            color: white;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            display: none;
+        }
+
+        .game-result.show {
+            display: block;
+            animation: popIn 0.5s;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1>Happy Boyfriend's Day, Sai! 💕</h1>
+        
+        <div class="envelope-container" id="envelopeContainer">
+            <div class="envelope" id="envelope">
+                <div class="flap"></div>
+            </div>
+            <div class="click-me">Click Me! 💌</div>
+        </div>
+
+        <button class="game-btn" onclick="toggleGame()">Play a Fun Game! 🎮</button>
+
+        <div class="game-container" id="gameContainer">
+            <h2 style="color: #667eea; margin-bottom: 20px;">The Ultimate Love Quiz! 💖</h2>
+            <p style="color: #666; margin-bottom: 10px;">Answer these important questions... 😏</p>
+            
+            <div class="question-box" id="q1">
+                <h3>Will you be with me forever? 🥰</h3>
+                <div class="options">
+                    <button class="option-btn" onclick="handleAnswer(1, true)">Yes! Always! 💕</button>
+                    <button class="option-btn" onclick="handleAnswer(1, false)">Obviously Yes! 💖</button>
+                    <button class="option-btn" onclick="handleAnswer(1, false)">Is that even a question? YES! 💗</button>
+                </div>
+            </div>
+
+            <div class="question-box" id="q2" style="display: none;">
+                <h3>Do you love me? 😘</h3>
+                <div class="options">
+                    <button class="option-btn" onclick="handleAnswer(2, true)">YES! 💝</button>
+                    <button class="option-btn" onclick="handleAnswer(2, false)">Absolutely YES! 💘</button>
+                    <button class="option-btn" onclick="handleAnswer(2, false)">More than anything! 💞</button>
+                </div>
+            </div>
+
+            <div class="question-box" id="q3" style="display: none;">
+                <h3>Am I the best thing that happened to you? 😎</h3>
+                <div class="options">
+                    <button class="option-btn" onclick="handleAnswer(3, true)">YES, you are! 🌟</button>
+                    <button class="option-btn" onclick="handleAnswer(3, false)">Definitely YES! ✨</button>
+                    <button class="option-btn" onclick="handleAnswer(3, false)">The ABSOLUTE best! 🎉</button>
+                </div>
+            </div>
+
+            <div class="question-box" id="q4" style="display: none;">
+                <h3>Will you give me a kiss right now? 😚</h3>
+                <div class="options">
+                    <button class="option-btn" onclick="handleAnswer(4, true)">Yes! Come here! 💋</button>
+                    <button class="option-btn" onclick="handleAnswer(4, false)">YES! A thousand kisses! 😘</button>
+                    <button class="option-btn" onclick="handleAnswer(4, false)">Always YES to kisses! 💏</button>
+                </div>
+            </div>
+
+            <div class="question-box" id="q5" style="display: none;">
+                <h3>Are you the luckiest person to have me? 😜</h3>
+                <div class="options">
+                    <button class="option-btn" onclick="handleAnswer(5, true)">YES! So lucky! 🍀</button>
+                    <button class="option-btn" onclick="handleAnswer(5, false)">The luckiest ever! 🎰</button>
+                    <button class="option-btn" onclick="handleAnswer(5, false)">Incredibly lucky! 💫</button>
+                </div>
+            </div>
+
+            <div class="game-result" id="gameResult">
+                🎊 Perfect Score! You got all the right answers! 🎊<br>
+                (Well, they were all right answers anyway! 😂)<br>
+                I love you, Sai! 💕
+            </div>
+        </div>
+    </div>
+
+    <!-- Letter Overlay -->
+    <div class="letter-overlay" id="letterOverlay">
+        <div class="letter">
+            <h2>My Dearest Sai,</h2>
+            <p>Happy Boyfriend's Day to the most amazing person in my life! 💕</p>
+            <p>Every day with you feels like a celebration. You make me laugh, you support me, and you fill my days with so much joy and love.</p>
+            <p>Thank you for being YOU - for your kindness, your humor, your warmth, and for all the little things that make you so special to me.</p>
+            <p>I love you more than words can express, and I'm so grateful to have you by my side. Here's to many more beautiful moments together! ✨</p>
+            <p style="text-align: center; margin-top: 20px; font-weight: bold; font-size: 1.2em;">I LOVE YOU, SAI! ❤️</p>
+            <p style="text-align: center; margin-top: 15px;">Forever yours,</p>
+            <p style="text-align: center; font-style: italic;">Your love</p>
+            <button class="close-letter" onclick="closeLetter()">Close Letter 💌</button>
+        </div>
+    </div>
+
+    <script>
+        // Floating hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 1.5 + 1) + 'em';
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(createHeart, 500);
+
+        // Envelope interaction
+        document.getElementById('envelopeContainer').addEventListener('click', function() {
+            const envelope = document.getElementById('envelope');
+            const overlay = document.getElementById('letterOverlay');
+            envelope.classList.add('open');
+            setTimeout(() => {
+                overlay.classList.add('active');
+            }, 600);
+        });
+
+        function closeLetter() {
+            const overlay = document.getElementById('letterOverlay');
+            const envelope = document.getElementById('envelope');
+            overlay.classList.remove('active');
+            envelope.classList.remove('open');
+        }
+
+        // Game logic
+        let currentQuestion = 1;
+
+        function toggleGame() {
+            const gameContainer = document.getElementById('gameContainer');
+            gameContainer.classList.toggle('active');
+            resetQuiz();
+        }
+
+        function handleAnswer(questionNum, correct) {
+            const btn = event.target;
+            
+            if (!correct) {
+                // Wrong button behavior (shrink and shake)
+                btn.classList.add('shrink');
+                setTimeout(() => {
+                    btn.classList.add('wrong');
+                    setTimeout(() => {
+                        btn.classList.remove('wrong');
+                    }, 500);
+                }, 100);
+                return;
+            }
+
+            // Correct answer
+            createConfetti();
+            
+            // Hide current question
+            document.getElementById('q' + questionNum).style.display = 'none';
+            
+            // Show next question or result
+            if (questionNum < 5) {
+                setTimeout(() => {
+                    document.getElementById('q' + (questionNum + 1)).style.display = 'block';
+                }, 500);
+            } else {
+                setTimeout(() => {
+                    document.getElementById('gameResult').classList.add('show');
+                    createMassiveConfetti();
+                }, 500);
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#667eea', '#764ba2', '#4ade80', '#fbbf24'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        function createMassiveConfetti() {
+            const colors = ['#ff6b9d', '#667eea', '#764ba2', '#4ade80', '#fbbf24'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 20);
+            }
+        }
+
+        function resetQuiz() {
+            // Hide all questions except first
+            for (let i = 1; i <= 5; i++) {
+                const q = document.getElementById('q' + i);
+                if (i === 1) {
+                    q.style.display = 'block';
+                } else {
+                    q.style.display = 'none';
+                }
+                // Reset all buttons
+                const buttons = q.querySelectorAll('.option-btn');
+                buttons.forEach(btn => {
+                    btn.classList.remove('shrink', 'wrong');
+                });
+            }
+            document.getElementById('gameResult').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
